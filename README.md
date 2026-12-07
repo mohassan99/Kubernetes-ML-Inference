@@ -54,8 +54,7 @@ A request from the internet hits the AWS Load Balancer, which forwards it to Env
 │   ├── web_tier_envoy.yaml          # routing config
 │   └── web_tier_deployment.yaml     # Deployment + LoadBalancer Service
 ├── model_config/                    # PyTorch training & inference code
-├── grader_interface.py              # Flask wrapper exposing kubectl state
-└── submit.py                        # autograder client
+└── grader_interface.py              # Flask wrapper exposing kubectl state
 ```
 
 ## Deployment
@@ -93,4 +92,4 @@ curl -X POST http://<LB-DNS>/free \
 ```
 
 ## Tested
-4/4 autograder tests passing — POST `/free`, GET `/free/resource-quota`, end-to-end free-tier Job, end-to-end premium-tier Job + log retrieval.
+Run end to end against a live EKS cluster: POST `/free`, GET `/free/resource-quota`, a free-tier Job, and a premium-tier Job with log retrieval.
